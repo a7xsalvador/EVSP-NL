@@ -1,10 +1,21 @@
 # Multi-Depot Electric Bus Scheduling with Nonlinear Full Recharging
 
-Research materials for the study by Gabriel Salvador and Luis Miguel Torres. Download **EVSP-NL.zip** and extract it into an empty directory. The archive includes the Python and Cython solver source, tests, all inputs, run records and schedules. The standalone results.csv is a preview of the same data.
+Research materials for the study by Gabriel Salvador and Luis Miguel Torres.
+
+## Downloads
+
+| File | Contents |
+|---|---|
+| [EVSP-NL.zip](EVSP-NL.zip) | Python and Cython solver source, tests, synthetic inputs, compact records and schedules |
+| [EVSP-NL-raw.zip](EVSP-NL-raw.zip) | Individual outputs for all 96 runs, 92 column-generation histories and 48 Gurobi logs from the extension |
+| [results.csv](results.csv) | One row per run for all three groups |
+| [RAW-RESULTS.md](RAW-RESULTS.md) | File descriptions, log coverage and integrity checks |
+
+Extract the two archives into separate directories. To trace a result, open **index.csv** in the raw archive. Its first column names the JSON file in the solver archive's **records/** directory. Its second column points to the corresponding raw output directory. Local paths were anonymized without changing numerical results.
 
 ## Check the results without a solver
 
-From the extracted directory run `python verify.py` with Python 3.10 or later. This checks the recorded solver and input SHA-256 hashes, reconstructs all 67 available schedules using the inverse charging curve, checks costs, compares paired LP bounds within 1e-6 and regenerates results.csv. It does not re-solve the LPs or prove integer optimality.
+From the directory containing the extracted contents of **EVSP-NL.zip** run `python verify.py` with Python 3.10 or later. This checks the recorded solver and input SHA-256 hashes, reconstructs all 67 available schedules using the inverse charging curve, checks costs, compares paired LP bounds within 1e-6 and regenerates results.csv. It does not re-solve the LPs or prove integer optimality.
 
 | Group | Runs | Design | Limit per run |
 |---|---:|---|---:|
