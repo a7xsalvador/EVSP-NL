@@ -1,6 +1,6 @@
 # Multi-Depot Electric Bus Scheduling with Nonlinear Full Recharging
 
-Research materials for the study by Gabriel Salvador and Luis Miguel Torres.
+Research materials for the study by Gabriel Salvador-Jiménez and Luis Miguel Torres.
 
 ## Downloads
 
